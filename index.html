@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PTA Fees Management</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <aside class="sidebar" id="sidebar">
+        <div class="logo">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>DIS-Pay</span>
+          <i class="fa-solid fa-times close-sidebar" onclick="toggleSidebar()" style="margin-left: auto; cursor: pointer; display: none;"></i>
+        </div>
+        <nav>
+          <ul>
+            <li class="active" onclick="showSection('dashboard'); toggleSidebar()">
+              <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </li>
+            <li onclick="showSection('students'); toggleSidebar()">
+              <i class="fa-solid fa-users"></i> Students
+            </li>
+            <li onclick="showSection('payments'); toggleSidebar()">
+              <i class="fa-solid fa-credit-card"></i> Payments
+            </li>
+            <li onclick="showSection('history'); toggleSidebar()">
+              <i class="fa-solid fa-clock-rotate-left"></i> History
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header>
+          <div style="display: flex; align-items: center; gap: 15px;">
+            <i class="fa-solid fa-bars hamburger-menu" onclick="toggleSidebar()" style="font-size: 1.5rem; cursor: pointer; display: none;"></i>
+            <h1 id="page-title">Dashboard</h1>
+          </div>
+          <div class="user-profile">
+            <span>Admin</span>
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+          </div>
+        </header>
+
+        <div id="dashboard" class="section active">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="icon-box blue"><i class="fa-solid fa-users"></i></div>
+              <div class="stat-info">
+                <h3>Total Students</h3>
+                <p id="total-students">0</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="icon-box green">
+                <i class="fa-solid fa-money-bill-wave"></i>
+              </div>
+              <div class="stat-info">
+                <h3>Total Collected</h3>
+                <p id="total-collected">GHS 0.00</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="icon-box orange">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+              </div>
+              <div class="stat-info">
+                <h3>Recent Transactions</h3>
+                <p id="recent-count">0</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="students" class="section">
+          <div class="section-header">
+            <button
+              class="btn-primary"
+              onclick="openAddModal()"
+            >
+              <i class="fa-solid fa-plus"></i> Add Student
+            </button>
+            <input
+              type="text"
+              placeholder="Search students..."
+              class="search-bar"
+              oninput="filterStudents(this.value)"
+            />
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Class</th>
+                  <th>Parent</th>
+                  <th>Contact</th>
+                  <th>Balance</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="students-table-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="payments" class="section">
+          <div class="payment-form-container">
+            <div class="card">
+              <h2>Process Payment</h2>
+              <form id="payment-form" onsubmit="handlePayment(event)">
+                <div class="form-group">
+                  <label>Select Student</label>
+                  <select
+                    id="payment-student-select"
+                    required
+                    onchange="updatePaymentStudentInfo()"
+                  >
+                    <option value="">-- Select Student --</option>
+                  </select>
+                </div>
+                <div
+                  class="student-info-preview"
+                  id="payment-student-info"
+                  style="display: none"
+                >
+                  <p><strong>Class:</strong> <span id="pay-class">-</span></p>
+                  <p>
+                    <strong>Current Balance:</strong>
+                    <span id="pay-balance">-</span>
+                  </p>
+                </div>
+                <div class="form-group">
+                  <label>Amount (GHS)</label>
+                  <input
+                    type="number"
+                    id="payment-amount"
+                    min="1"
+                    step="0.01"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label>Payment Type</label>
+                  <select id="payment-type">
+                    <option value="Tuition">Admission Fees</option>
+                    <option value="PTA">PTA Fees</option>
+                    <option value="Exam">Exam Fees</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn-primary full-width">
+                  Process Payment
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div id="history" class="section">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Student</th>
+                  <th>Type</th>
+                  <th>Amount</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="add-student-modal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('add-student-modal')">&times;</span>
+        <h2 id="student-modal-title">Add New Student</h2>
+        <form id="add-student-form" onsubmit="handleStudentFormSubmit(event)">
+          <input type="hidden" id="student-id">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="student-name" required />
+          </div>
+          <div class="form-group">
+            <label>Class</label>
+            <input type="text" id="student-class" required />
+          </div>
+          <div class="form-group">
+            <label>Parent Name</label>
+            <input type="text" id="parent-name" required />
+          </div>
+          <div class="form-group">
+            <label>Parent Contact</label>
+            <input
+              type="tel"
+              id="parent-contact"
+              required
+              placeholder="05XXXXXXXX"
+            />
+          </div>
+          <button type="submit" class="btn-primary full-width" id="student-submit-btn">
+            Add Student
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="success-modal" class="modal">
+        <div class="modal-content success-content">
+            <span class="close" onclick="closeModal('success-modal')">&times;</span>
+            <div class="success-icon"><i class="fa-solid fa-check-circle"></i></div>
+            <h2>Payment Successful!</h2>
+            <p id="success-message-text">Payment recorded successfully.</p>
+            <div class="action-buttons">
+                <a id="sms-link" href="#" class="btn-secondary"><i class="fa-solid fa-comment-sms"></i> SMS</a>
+                <a id="whatsapp-link" href="#" target="_blank" class="btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <button onclick="copyMessage()" class="btn-secondary"><i class="fa-solid fa-copy"></i> Copy</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
